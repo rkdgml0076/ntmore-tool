@@ -4,7 +4,7 @@ protocol repository 확장 버전, 기존 버전과 기능이 상이해질 수 �
 현재 메인 버전: **NTmoreTool 2.0.0**  
 Last Update: **2026-12-28**
 
-Site URL: https://rkdgml0076.github.io/protocol/
+Site URL: https://rkdgml0076.github.io/ntmore-tool/
 
 ### 2026-12-28 GitHub Commit
 #### NTmoreTool 2.0.0
