@@ -1,7 +1,26 @@
 ﻿# NTmoreTool
 protocol repository 확장 버전, 기존 버전과 기능이 상이해질 수 있어 분류 작업
 
-Site URL: https://rkdgml0076.github.io/protocol/
+현재 메인 버전: **NTmoreTool 2.0.0**  
+Last Update: **2026-12-28**
+
+Site URL: https://rkdgml0076.github.io/ntmore-tool/
+
+### 2026-12-28 GitHub Commit
+#### NTmoreTool 2.0.0
+기존 protocol 도구를 ntmore-tool로 확장하면서 메인 화면과 작업 화면 UI를 정리했습니다.
+
+### 진행 내용
+1. 메인 화면 제목을 `엔티모아 수도팀 작업 도구`로 변경
+2. API와 NEW_API를 한 화면에서 선택하도록 통합
+3. PROTOCOL 화면 이름을 Payload 데이터 해석으로 변경하고, 지자체 데이터 포맷·검침 데이터·QTY·NFC 안내를 반영
+4. DATA 화면 UI를 다른 페이지와 맞추고, ACK 전송 기록을 실시간 로그에 남기도록 수정
+5. DATA 카드에 `ntmore_data.exe` 다운로드를 넣고, 처음 보는 사람도 exe가 필요한 이유를 알 수 있게 안내 문구를 수정
+6. 메인 화면에 현재 메인 버전 2.0.0을 표시하고, Last Update 날짜는 오른쪽에 배치
+7. PROTOCOL 파싱 결과를 Excel로 저장할 수 있게 추가. 시트 순서는 `해석`, `요약`, `원본`
+8. PROTOCOL AI 해석 설명은 시험 구현만 해 두었고, 아직 부족한 부분이 있어 현재 비활성화. `protocol.html`에서 AI CSS, 오른쪽 패널, `js/protocol-ai.js`를 주석 처리했으며 관련 파일은 이후 작업을 위해 남겨 둠
+
+---
 
 ### 2026-11-06 GitHub Commit
 #### 본 사이트를 개발하기위한 기본 작업 환경 

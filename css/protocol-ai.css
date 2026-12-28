@@ -1,0 +1,90 @@
+/* PROTOCOL AI 패널 스타일. 현재 protocol.html에서 이 파일을 불러오지 않습니다. */
+.page-protocol {
+  width: min(1440px, calc(100% - 32px));
+}
+
+.protocol-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  align-items: start;
+}
+
+.protocol-main {
+  min-width: 0;
+}
+
+.ai-panel {
+  position: sticky;
+  top: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.ai-panel h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.ai-status {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ai-output {
+  min-height: 220px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8fbfe;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.ai-progress {
+  margin: 0 0 12px;
+}
+
+.ai-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e6edf4;
+  overflow: hidden;
+}
+
+#aiProgressBar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #4aa3e0, #0b6fbf);
+}
+
+#aiProgressText {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ai-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 1100px) {
+  .protocol-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-panel {
+    position: static;
+  }
+}
