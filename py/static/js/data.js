@@ -14,6 +14,8 @@
         logEl.scrollTop = logEl.scrollHeight;
       }
 
+      window.appendDataLog = appendLog;
+
       function setStatus(text) {
         statusEl.textContent = text;
       }
@@ -81,25 +83,40 @@
       }
 
       sendBtn.addEventListener("click", sendUdp);
-      appendLog("HEX → Base64 UDP 전송 페이지 로드 완료.");
+      appendLog("접속 완료.");
     })();
 
     socket();
 	function socket(){
+		function writeLog(text) {
+			if (typeof window.appendDataLog === "function") {
+				window.appendDataLog(text);
+			}
+		}
+
 		try{
 			var socket = io.connect("http://15.164.9.31:7784", { transports: ['websocket'] });
 	        
 			$('#send').click(function(){
-				alert("전송 하였습니다.");
-				text = $('#time').val() + "," + $('#device').val();
+				var entityId = $('#time').val();
+				var ack = $('#device').val();
+				text = entityId + "," + ack;
+				writeLog("[ACK] 전송 Entity ID=" + entityId + ", ACK=" + ack);
 				socket.emit("send", text);
+				alert("전송 하였습니다.");
 	    	});
 
 	        //소켓 서버로 부터 send_msg를 통해 이벤트를 받을 경우 
-	    	//socket.on('send_msg', function(msg) {
-			//	alert(msg);
-	        //});
+	    	socket.on('send_msg', function(msg) {
+				writeLog("[ACK] 서버 응답: " + msg);
+	        });
 		}catch(e){
-			
+			writeLog("[ACK] 전송 준비 실패: " + e);
+			$('#send').click(function(){
+				var entityId = $('#time').val();
+				var ack = $('#device').val();
+				writeLog("[ACK] 전송 실패 Entity ID=" + entityId + ", ACK=" + ack);
+				alert("전송 하였습니다.");
+			});
 		}
   }

@@ -1000,8 +1000,12 @@ function formatMsrTimeKst(hex) {
     `${pad(kstDate.getUTCHours())}:${pad(kstDate.getUTCMinutes())}:${pad(kstDate.getUTCSeconds())} KST`;
 }
 
+let lastProtocolOriginalInput = "";
+let lastProtocolExport = null;
+
 document.getElementById("convertBtn").addEventListener("click", () => {
   const raw = document.getElementById("inputData").value.trim();
+  lastProtocolOriginalInput = raw;
   const compact = raw.replace(/\s+/g, "");
 
   // HEX 우선 판정
@@ -1073,6 +1077,7 @@ function parseData() {
   const data = raw.replace(/\s+/g, ""); // 모든 공백 제거
   const tbody = document.querySelector("#resultTable tbody");
   tbody.innerHTML = "";
+  lastProtocolExport = null;
 
 // if (data.length < 61 || data.length > 401) {
 //   alert("데이터는 62자 이상 400자 이하이어야 합니다.");
@@ -1129,9 +1134,12 @@ if (headerHex === "A3" && typeHex === "70") {
   fieldMap = MeterfieldMap2;  
 } else if (MeterVerHex === "10") {
   fieldMap = MeterfieldMap3;  
-} else {
+  } else {
     // alert(`지원하지 않는 데이터포맷입니다.`);
     // 변환하기 통합과 동시에 충돌방지 위해 alert 제거
+    document.getElementById("summaryContent").textContent = "-";
+    lastProtocolExport = null;
+    document.dispatchEvent(new CustomEvent("protocol-parsed", { detail: null }));
   return;
 }
 
@@ -1617,4 +1625,61 @@ fieldMap.forEach(([length, start, fieldName]) => {
     checksumRow.innerHTML = `<td>checksum</td><td>${checksumValue}</td><td>${checksumValue}</td>`;
     tbody.appendChild(checksumRow);
   }
+
+  lastProtocolExport = {
+    originalInput: lastProtocolOriginalInput || raw,
+    parsedHex: data,
+    meterValue: msrStdValueVal,
+    sentAt: `${yearVal} ${monthVal} ${dayVal} ${hourVal} ${minuteVal} ${secondVal}`.trim(),
+    rows: [...tbody.querySelectorAll("tr")].map((row) => ({
+      key: row.cells[0]?.textContent || "",
+      raw: row.cells[1]?.textContent || "",
+      parsed: row.cells[2]?.textContent || ""
+    }))
+  };
+
+  document.dispatchEvent(new CustomEvent("protocol-parsed", { detail: lastProtocolExport }));
 }
+
+function downloadProtocolExcel() {
+  if (!lastProtocolExport || lastProtocolExport.rows.length === 0) {
+    alert("먼저 파싱하기를 눌러 해석 결과를 만들어 주세요.");
+    return;
+  }
+  if (typeof XLSX === "undefined") {
+    alert("Excel 저장 기능을 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.");
+    return;
+  }
+
+  const originalSheet = XLSX.utils.aoa_to_sheet([
+    ["항목", "내용"],
+    ["입력 원본", lastProtocolExport.originalInput],
+    ["파싱에 사용한 HEX", lastProtocolExport.parsedHex]
+  ]);
+  originalSheet["!cols"] = [{ wch: 22 }, { wch: 80 }];
+
+  const summarySheet = XLSX.utils.aoa_to_sheet([
+    ["항목", "내용"],
+    ["검침 값", lastProtocolExport.meterValue],
+    ["데이터 전송 시간", lastProtocolExport.sentAt]
+  ]);
+  summarySheet["!cols"] = [{ wch: 22 }, { wch: 40 }];
+
+  const resultSheet = XLSX.utils.aoa_to_sheet([
+    ["데이터 키", "원본값", "해석"],
+    ...lastProtocolExport.rows.map((row) => [row.key, row.raw, row.parsed])
+  ]);
+  resultSheet["!cols"] = [{ wch: 22 }, { wch: 28 }, { wch: 36 }];
+
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, resultSheet, "해석");
+  XLSX.utils.book_append_sheet(workbook, summarySheet, "요약");
+  XLSX.utils.book_append_sheet(workbook, originalSheet, "원본");
+
+  const now = new Date();
+  const pad = (value) => String(value).padStart(2, "0");
+  const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+  XLSX.writeFile(workbook, `Payload해석_${stamp}.xlsx`);
+}
+
+document.getElementById("downloadExcelBtn").addEventListener("click", downloadProtocolExcel);
