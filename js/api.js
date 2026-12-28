@@ -228,7 +228,7 @@ function renderParsedTable() {
       <td>${escapeHtml(r.site)}</td>
       <td>${escapeHtml(r.imei)}</td>
       <td>
-        <button class="btn-primary small" data-idx="${i}" onclick="setAndFetch(${i})">이 줄 조회</button>
+        <button class="btn-primary small" data-idx="${i}" onclick="setAndFetch(${i})">단일 데이터 확인</button>
       </td>
     `;
     tbody.appendChild(tr);
