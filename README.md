@@ -1,4 +1,6 @@
 ﻿# NTmoreTool
+protocol repository 확장 버전, 기존 버전과 기능이 상이해질 수 있어 분류 작업
+
 Site URL: https://rkdgml0076.github.io/protocol/
 
 ### 2026-11-06 GitHub Commit
