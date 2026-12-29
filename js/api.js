@@ -8,7 +8,7 @@ document.querySelector('label[for="excelInput"]').addEventListener('click', () =
   const input = document.getElementById('excelInput');
   input.value = '';
 });
-
+/*통합*/
 const SITE_OPTIONS = {
   api: [
     ['goyang', '고양시'],
